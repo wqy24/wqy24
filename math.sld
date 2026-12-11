@@ -36,7 +36,7 @@
           [C (- (* c c) (* 3 b d))]
           [delta (- (* B B) (* 4 A C))]]
     (cond
-     [(= A B 0) (vector (/ c b -1))]
+     [(= A B 0) (/ c b -1)]
      [(positive? delta)
       (let-values
         [[[Y1 Y2]
