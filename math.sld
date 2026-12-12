@@ -17,7 +17,7 @@
 
 (define-library (wqy24 math)
  (import (scheme base) (scheme inexact))
- (export fmod sign shengjin)
+ (export fmod sign quadratic shengjin)
  (begin
   (define (fmod a b)
    (- a (* b (truncate (/ a b)))))
@@ -26,6 +26,21 @@
     [(zero? a) 0]
     [(positive? a) 1]
     [else -1]))
+  (define (quadratic a b c)
+   (cond
+    [(zero? a)
+     (if (zero? b)
+      +nan.0
+      (/ (- c) b))]
+    [else
+     (let [[delta (- (* b b) (* 4 a c))]]
+      (cond
+       [(positive? delta)
+        (let [[sqdelta (sqrt delta)]]
+         (values (/ (+ (- b) sqdelta) (* 2 a))
+                 (/ (- (- b) sqdelta) (* 2 a))))]
+       [(zero? delta) (/ (- b) (* 2 a))]
+       [else (values)]))]))
   (define (shengjin a b c d) ; solve (= 0 (+ (* a (expt x 3)) (* b (expt x 2)) (* c x) d))
    (define (cbrt n)
     (if (negative? n)
@@ -36,6 +51,7 @@
           [C (- (* c c) (* 3 b d))]
           [delta (- (* B B) (* 4 A C))]]
     (cond
+     [(zero? a) (quadratic b c d)]
      [(= A B 0) (/ c b -1)]
      [(positive? delta)
       (let-values
