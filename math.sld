@@ -30,7 +30,7 @@
    (cond
     [(zero? a)
      (if (zero? b)
-      +nan.0
+      (values)
       (/ (- c) b))]
     [else
      (let [[delta (- (* b b) (* 4 a c))]]
